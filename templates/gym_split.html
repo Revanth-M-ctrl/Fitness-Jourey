@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header purple animate-in">
+    <h2>💪 Weekly Gym Split</h2>
+    <p>Professional 7-day training program with video demonstrations</p>
+    <div class="header-stats">
+        <span class="header-stat-item">📅 7 Days</span>
+        <span class="header-stat-item">🏋️ 49 Exercises</span>
+        <span class="header-stat-item">📹 Video Guides</span>
+    </div>
+</div>
+
+<div class="split-grid">
+    {% for day, data in split.items() %}
+    <div class="split-card">
+        <div class="split-top" style="background: {{ data.color }}20; border-bottom: 2px solid {{ data.color }};">
+            <div class="split-day-badge" style="color: {{ data.color }};">{{ day }}</div>
+            <div class="split-title">{{ data.emoji }} {{ data.title }}</div>
+            <div class="split-focus">{{ data.focus }}</div>
+        </div>
+        <div class="split-warmup">
+            <strong>🔥 Warm-up:</strong> {{ data.warmup }}
+        </div>
+        <div class="split-video">
+            <iframe src="{{ data.video }}" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="exercise-list">
+            <div class="exercise-list-title">📋 Exercises ({{ data.exercises|length }})</div>
+            {% for ex in data.exercises %}
+            <div class="exercise-row">
+                <div class="exercise-info">
+                    <div class="exercise-name">{{ ex.name }}</div>
+                    <div class="exercise-muscle">{{ ex.muscle }}</div>
+                </div>
+                <div class="exercise-badges">
+                    <span class="exercise-badge"><strong>{{ ex.sets }}</strong> sets</span>
+                    <span class="exercise-badge"><strong>{{ ex.reps }}</strong></span>
+                    {% if ex.rest != "-" %}
+                    <span class="exercise-badge">⏱️ {{ ex.rest }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

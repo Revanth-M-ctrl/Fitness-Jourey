@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header green animate-in">
+    <h2>🏋️ Home Workout Library</h2>
+    <p>Train anywhere, anytime with expert-guided workouts</p>
+    <div class="header-stats">
+        <span class="header-stat-item">📹 {{ workouts|length }} Videos</span>
+        <span class="header-stat-item">⏱️ 10-30 min</span>
+        <span class="header-stat-item">🎯 All Levels</span>
+    </div>
+</div>
+
+<div class="filter-bar">
+    <button class="filter-chip active" data-filter="all">All</button>
+    <button class="filter-chip" data-filter="Full Body">Full Body</button>
+    <button class="filter-chip" data-filter="Cardio">Cardio</button>
+    <button class="filter-chip" data-filter="Abs">Abs</button>
+    <button class="filter-chip" data-filter="Upper Body">Upper Body</button>
+    <button class="filter-chip" data-filter="Legs">Legs</button>
+    <button class="filter-chip" data-filter="Yoga">Yoga</button>
+    <button class="filter-chip" data-filter="HIIT">HIIT</button>
+    <button class="filter-chip" data-filter="Stretching">Stretching</button>
+    <button class="filter-chip" data-filter="Pilates">Pilates</button>
+</div>
+
+<div class="video-grid">
+    {% for w in workouts %}
+    <div class="video-card" data-category="{{ w.cat }}">
+        <div class="video-thumb">
+            <iframe src="{{ w.video }}" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-body">
+            <div class="video-tags">
+                <span class="tag tag-blue">⏱️ {{ w.dur }}</span>
+                <span class="tag tag-green">📊 {{ w.level }}</span>
+                <span class="tag tag-red">🏷️ {{ w.cat }}</span>
+                <span class="tag tag-orange">🔥 {{ w.cal }} cal</span>
+            </div>
+            <h3>{{ w.title }}</h3>
+            <p>{{ w.desc }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

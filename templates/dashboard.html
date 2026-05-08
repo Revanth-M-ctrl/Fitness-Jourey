@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero animate-in">
+    <div class="hero-badge">{{ session.get('user_emoji', '💪') }} {{ session.get('user_goal', 'Fitness') }} Mode</div>
+    <h1>Hey, {{ session.get('user_name') }}! 👋</h1>
+    <p class="typing-text" data-text="Ready to crush your fitness goals today? Let's go!">Ready to crush your fitness goals today? Let's go!</p>
+</section>
+
+<div class="section-head">
+    <h2 class="section-title"><span class="bar"></span> Today's Overview</h2>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card animate-in animate-delay-1">
+        <div class="stat-icon">🍽️</div>
+        <div class="stat-label">Calories Consumed</div>
+        <div class="stat-value">{{ consumed }}</div>
+        <div class="stat-sub">of {{ goal_cal }} kcal goal</div>
+    </div>
+    <div class="stat-card animate-in animate-delay-2">
+        <div class="stat-icon">🥩</div>
+        <div class="stat-label">Protein Intake</div>
+        <div class="stat-value">{{ protein }}g</div>
+        <div class="stat-sub">Keep hitting your protein goals</div>
+    </div>
+    <div class="stat-card animate-in animate-delay-3">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-label">Calories Burnt</div>
+        <div class="stat-value">{{ burnt }}</div>
+        <div class="stat-sub">{{ minutes }} minutes of exercise</div>
+    </div>
+    <div class="stat-card animate-in animate-delay-4">
+        <div class="stat-icon">📅</div>
+        <div class="stat-label">Active Days (30d)</div>
+        <div class="stat-value">{{ active_days }}</div>
+        <div class="stat-sub">Keep the streak going!</div>
+    </div>
+</div>
+
+<div class="progress-section animate-in">
+    <div class="progress-card">
+        <div class="progress-header">
+            <h3>🎯 Daily Calorie Goal</h3>
+            <span>{{ consumed }} / {{ goal_cal }} kcal</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" data-width="{{ [[(consumed / goal_cal * 100)|int, 100]|min, 0]|max }}%"></div>
+        </div>
+    </div>
+</div>
+
+<div class="section-head">
+    <h2 class="section-title"><span class="bar"></span> Quick Access</h2>
+</div>
+
+<div class="quick-grid">
+    <a href="{{ url_for('home_workout') }}" class="quick-card animate-in animate-delay-1">
+        <span class="quick-card-icon">🏋️</span>
+        <h4>Home Workouts</h4>
+        <p>15+ video workouts</p>
+    </a>
+    <a href="{{ url_for('gym_split') }}" class="quick-card animate-in animate-delay-2">
+        <span class="quick-card-icon">💪</span>
+        <h4>Gym Split</h4>
+        <p>7-day workout plan</p>
+    </a>
+    <a href="{{ url_for('recipes') }}" class="quick-card animate-in animate-delay-3">
+        <span class="quick-card-icon">🍳</span>
+        <h4>Recipes</h4>
+        <p>15+ healthy meals</p>
+    </a>
+    <a href="{{ url_for('diet') }}" class="quick-card animate-in animate-delay-1">
+        <span class="quick-card-icon">🥗</span>
+        <h4>Diet Plan</h4>
+        <p>Smart food suggestions</p>
+    </a>
+    <a href="{{ url_for('report') }}" class="quick-card animate-in animate-delay-2">
+        <span class="quick-card-icon">📊</span>
+        <h4>Progress Report</h4>
+        <p>Track your journey</p>
+    </a>
+    <a href="{{ url_for('bmi') }}" class="quick-card animate-in animate-delay-3">
+        <span class="quick-card-icon">📏</span>
+        <h4>BMI Calculator</h4>
+        <p>Know your body</p>
+    </a>
+</div>
+
+<div class="section-head" style="margin-top:35px">
+    <h2 class="section-title"><span class="bar"></span> Weekly Trend</h2>
+</div>
+
+<div class="chart-section animate-in">
+    <canvas id="weekChart"></canvas>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>const weekData = '{{ week_data|safe }}';</script>
+{% endblock %}

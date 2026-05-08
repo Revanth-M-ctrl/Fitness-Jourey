@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header orange animate-in">
+    <h2>📊 Fitness Report</h2>
+    <p>Track your weekly progress and stay accountable</p>
+</div>
+
+<div class="report-grid">
+    <div class="form-card animate-in">
+        <h3>🍽️ Log Meal</h3>
+        <form method="POST" action="{{ url_for('add_meal') }}">
+            <input type="text" name="food_name" placeholder="Food name" required>
+            <input type="number" name="calories" placeholder="Calories" required>
+            <input type="number" step="0.1" name="protein" placeholder="Protein (g)" required>
+            <select name="meal_type">
+                <option value="Breakfast">🌅 Breakfast</option>
+                <option value="Lunch">☀️ Lunch</option>
+                <option value="Dinner">🌙 Dinner</option>
+                <option value="Snack">🍎 Snack</option>
+            </select>
+            <input type="date" name="log_date" value="{{ today }}" required>
+            <button type="submit">Add Meal</button>
+        </form>
+    </div>
+
+    <div class="form-card animate-in">
+        <h3>🏃 Log Exercise</h3>
+        <form method="POST" action="{{ url_for('add_exercise') }}">
+            <input type="text" name="exercise_name" placeholder="Exercise name" required>
+            <input type="number" name="calories_burnt" placeholder="Calories burnt" required>
+            <input type="number" name="duration" placeholder="Duration (minutes)" required>
+            <input type="date" name="log_date" value="{{ today }}" required>
+            <button type="submit">Add Exercise</button>
+        </form>
+    </div>
+</div>
+
+<div class="section-head">
+    <h2 class="section-title"><span class="bar"></span> Last 7 Days</h2>
+</div>
+
+<div class="table-wrap animate-in">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Day</th>
+                <th>Consumed</th>
+                <th>Protein</th>
+                <th>Burnt</th>
+                <th>Duration</th>
+                <th>Net</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in report_data %}
+            <tr>
+                <td>{{ r.date }}</td>
+                <td>{{ r.day }}</td>
+                <td>🔥 {{ r.consumed }}</td>
+                <td>💪 {{ r.protein }}g</td>
+                <td>⚡ {{ r.burnt }}</td>
+                <td>⏱️ {{ r.mins }} min</td>
+                <td><strong>{{ r.consumed - r.burnt }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<canvas id="reportChart"></canvas>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>const reportData = {{ report_json|safe }};</script>
+{% endblock %}

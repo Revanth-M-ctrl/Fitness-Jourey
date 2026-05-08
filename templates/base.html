@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitJourney - Your Fitness Companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="particles"></div>
+
+{% if session.get('user_id') %}
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        FITJOURNEY
+    </div>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard') }}">🏠 Dashboard</a></li>
+        <li><a href="{{ url_for('home_workout') }}">🏋️ Home</a></li>
+        <li><a href="{{ url_for('gym_split') }}">💪 Gym</a></li>
+        <li><a href="{{ url_for('recipes') }}">🍳 Recipes</a></li>
+        <li><a href="{{ url_for('diet') }}">🥗 Diet</a></li>
+        <li><a href="{{ url_for('report') }}">📊 Report</a></li>
+        <li><a href="{{ url_for('bmi') }}">📏 BMI</a></li>
+        <li><a href="{{ url_for('logout') }}" class="logout-btn">Logout</a></li>
+    </ul>
+</nav>
+{% endif %}
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+{% if session.get('user_id') %}
+<button class="timer-fab" id="timerFab">⏱️</button>
+<div class="timer-modal" id="timerModal">
+    <h3>Exercise Timer</h3>
+    <div class="timer-display" id="timerDisplay">00:00</div>
+    <div class="timer-buttons">
+        <button class="timer-btn timer-btn-start" id="timerStart">▶ Start</button>
+        <button class="timer-btn timer-btn-reset" id="timerReset">↺ Reset</button>
+    </div>
+</div>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

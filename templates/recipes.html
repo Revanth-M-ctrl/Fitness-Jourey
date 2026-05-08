@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header red animate-in">
+    <h2>🍳 Healthy Recipes</h2>
+    <p>Delicious, nutritious meals to fuel your fitness journey</p>
+    <div class="header-stats">
+        <span class="header-stat-item">📖 {{ recipes|length }} Recipes</span>
+        <span class="header-stat-item">⏱️ 5-30 min</span>
+        <span class="header-stat-item">🎯 Macro Friendly</span>
+    </div>
+</div>
+
+<div class="filter-bar">
+    <button class="filter-chip active" data-filter="all">All</button>
+    <button class="filter-chip" data-filter="Breakfast">🌅 Breakfast</button>
+    <button class="filter-chip" data-filter="Lunch">☀️ Lunch</button>
+    <button class="filter-chip" data-filter="Dinner">🌙 Dinner</button>
+    <button class="filter-chip" data-filter="Snack">🍎 Snack</button>
+</div>
+
+<div class="recipe-grid">
+    {% for r in recipes %}
+    <div class="recipe-card" data-category="{{ r.cat }}">
+        <div class="recipe-img-wrap">
+            <img src="{{ r.img }}" alt="{{ r.name }}" class="recipe-img" onerror="this.src='https://via.placeholder.com/500x300/131829/00ff88?text=Recipe'">
+            <span class="recipe-diff">{{ r.diff }}</span>
+        </div>
+        <div class="recipe-content">
+            <h3>{{ r.name }}</h3>
+            <div class="recipe-macros">
+                <span class="macro-tag tag-red">🔥 {{ r.cal }} cal</span>
+                <span class="macro-tag tag-green">💪 {{ r.pro }}g protein</span>
+                <span class="macro-tag tag-blue">⏱️ {{ r.time }}</span>
+            </div>
+            <div class="recipe-details">
+                <h4>🛒 Ingredients</h4>
+                <ul>
+                    {% for ing in r.ing %}
+                    <li>{{ ing }}</li>
+                    {% endfor %}
+                </ul>
+                <h4>👨‍🍳 Instructions</h4>
+                <p>{{ r.steps }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

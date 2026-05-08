@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-bg-shapes">
+        <div class="auth-shape auth-shape-1"></div>
+        <div class="auth-shape auth-shape-2"></div>
+        <div class="auth-shape auth-shape-3"></div>
+    </div>
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">🔥</div>
+            <h2>Welcome Back</h2>
+            <p>Continue your fitness journey</p>
+        </div>
+        <form method="POST">
+            <div class="form-group">
+                <label>Email Address</label>
+                <span class="form-icon">📧</span>
+                <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <span class="form-icon">🔒</span>
+                <input type="password" name="password" class="form-input" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Login Now</button>
+        </form>
+        <div class="auth-footer">
+            New here? <a href="{{ url_for('register') }}">Create an Account</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
